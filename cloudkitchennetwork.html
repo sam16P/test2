@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Kitchen Network — Start Your Food Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #fafafa;
+    --red: #e01f1f;
+    --red-dark: #b51717;
+    --gray-100: #f5f5f5;
+    --gray-200: #e8e8e8;
+    --gray-400: #999;
+    --gray-600: #555;
+    --gold: #c9a227;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --max-w: 1140px;
+    --radius: 4px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(250,250,250,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 900;
+    letter-spacing: -0.5px; color: var(--black);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--gray-600); text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--black); }
+  .nav-cta {
+    background: var(--red); color: var(--white);
+    padding: 10px 22px; border-radius: var(--radius);
+    font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .nav-cta:hover { background: var(--red-dark); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--black); display: block; }
+
+  /* ── PAGES ── */
+  .page { display: none; padding-top: 64px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── SHARED ── */
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+  .section { padding: 96px 0; }
+  .section-sm { padding: 64px 0; }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--red); margin-bottom: 16px;
+    display: block;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; }
+  h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; }
+  h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; }
+  h3 { font-size: 1.35rem; font-weight: 700; }
+  p { color: var(--gray-600); font-size: 1rem; line-height: 1.75; }
+  .lead { font-size: 1.15rem; color: var(--gray-600); max-width: 580px; line-height: 1.8; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--red); color: var(--white);
+    padding: 16px 36px; border-radius: var(--radius);
+    font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: all 0.2s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(224,31,31,0.25); }
+  .btn-outline {
+    display: inline-block;
+    background: transparent; color: var(--black);
+    padding: 14px 32px; border-radius: var(--radius);
+    border: 1.5px solid var(--black);
+    font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: all 0.2s; cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--black); color: var(--white); }
+  .divider { height: 1px; background: var(--gray-200); }
+  .text-red { color: var(--red); }
+  .text-center { text-align: center; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+  .tag-pill {
+    display: inline-block; background: var(--black); color: var(--white);
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 2px;
+  }
+  .tag-pill.red { background: var(--red); }
+  .tag-pill.gold { background: var(--gold); }
+
+  /* ── STICKY BOTTOM CTA ── */
+  .sticky-cta {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+    background: var(--black); color: var(--white);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  .sticky-cta.visible { transform: translateY(0); }
+  .sticky-cta p { color: var(--white); font-size: 0.9rem; font-weight: 500; margin: 0; }
+  .sticky-cta .btn-primary { padding: 10px 24px; font-size: 0.85rem; }
+
+  /* ─────────────────────────────────────────
+     HOME PAGE
+  ───────────────────────────────────────── */
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 45%; height: 100%;
+    background: var(--black);
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: var(--max-w); margin: 0 auto; padding: 80px 24px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 20px; display: block;
+  }
+  .hero h1 { letter-spacing: -1px; margin-bottom: 24px; }
+  .hero h1 em { font-style: italic; color: var(--red); }
+  .hero-sub { font-size: 1.1rem; color: var(--gray-600); margin-bottom: 40px; max-width: 500px; line-height: 1.75; }
+  .hero-cta-group { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .hero-proof {
+    margin-top: 48px; padding-top: 48px;
+    border-top: 1px solid var(--gray-200);
+    display: flex; gap: 40px;
+  }
+  .hero-stat span { display: block; }
+  .hero-stat .num {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 900; color: var(--black);
+  }
+  .hero-stat .label { font-size: 0.82rem; color: var(--gray-400); letter-spacing: 0.3px; }
+  .hero-visual {
+    position: relative; color: var(--white);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 24px; padding: 40px;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px; padding: 24px 28px;
+    width: 100%; text-align: left;
+  }
+  .hero-card .card-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+  .hero-card .card-value { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--white); }
+  .hero-card .card-sub { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .free-badge {
+    background: var(--red); color: var(--white);
+    display: inline-block; padding: 6px 16px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .hero-masterclass-cta {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 700; color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-masterclass-sub { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+
+  /* PROBLEM SECTION */
+  .problem-section { background: var(--black); color: var(--white); }
+  .problem-section h2 { color: var(--white); }
+  .problem-section p { color: rgba(255,255,255,0.6); }
+  .pain-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 48px; }
+  .pain-item {
+    padding: 36px 32px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s;
+  }
+  .pain-item:hover { background: rgba(255,255,255,0.06); }
+  .pain-num {
+    font-family: var(--font-display);
+    font-size: 3rem; font-weight: 900;
+    color: rgba(255,255,255,0.08);
+    display: block; margin-bottom: 12px;
+  }
+  .pain-title { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+  .pain-desc { font-size: 0.875rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+  .solution-bridge {
+    margin-top: 64px; padding: 48px;
+    border: 1px solid rgba(224,31,31,0.3);
+    border-left: 4px solid var(--red);
+    background: rgba(224,31,31,0.04);
+  }
+  .solution-bridge h3 { color: var(--white); font-size: 1.6rem; margin-bottom: 12px; }
+  .solution-bridge p { color: rgba(255,255,255,0.65); }
+
+  /* SYSTEM SECTION */
+  .step-list { margin-top: 56px; }
+  .step-item {
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 32px; align-items: start;
+    padding: 40px 0; border-bottom: 1px solid var(--gray-200);
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 3.5rem; font-weight: 900;
+    color: var(--gray-200); line-height: 1;
+  }
+  .step-body h3 { margin-bottom: 8px; }
+  .step-body p { font-size: 0.9rem; }
+
+  /* YOUTUBE SECTION */
+  .yt-section { background: var(--gray-100); }
+  .yt-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+  .yt-card {
+    background: var(--white); border-radius: 6px;
+    overflow: hidden; border: 1px solid var(--gray-200);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .yt-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .yt-thumb {
+    position: relative; aspect-ratio: 16/9;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .yt-thumb-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .yt-play {
+    width: 52px; height: 52px;
+    background: var(--red); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .yt-play svg { fill: white; margin-left: 3px; }
+  .yt-thumb-text {
+    position: absolute; bottom: 12px; left: 12px;
+    font-size: 0.7rem; color: rgba(255,255,255,0.6);
+    font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .yt-info { padding: 20px; }
+  .yt-info h4 { font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: var(--black); margin-bottom: 6px; line-height: 1.4; }
+  .yt-info p { font-size: 0.8rem; color: var(--gray-400); margin: 0; }
+  .yt-bottom { margin-top: 40px; text-align: center; }
+
+  /* HOF PREVIEW */
+  .hof-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 6px; padding: 32px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hof-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.06); }
+  .hof-avatar {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--black); display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--white);
+    margin-bottom: 16px;
+  }
+  .hof-avatar.red-bg { background: var(--red); }
+  .hof-avatar.gold-bg { background: var(--gold); }
+  .hof-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  .hof-revenue { color: var(--red); font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+  .hof-location { font-size: 0.8rem; color: var(--gray-400); margin-bottom: 12px; }
+  .hof-quote { font-size: 0.875rem; color: var(--gray-600); line-height: 1.7; font-style: italic; }
+  .hof-time { margin-top: 12px; font-size: 0.75rem; color: var(--gray-400); font-weight: 500; }
+
+  /* PRICING */
+  .pricing-section { background: var(--black); }
+  .pricing-section h2 { color: var(--white); }
+  .pricing-section .lead { color: rgba(255,255,255,0.6); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; margin-top: 56px; border: 1px solid rgba(255,255,255,0.1); }
+  .pricing-card {
+    padding: 48px 36px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .pricing-card:last-child { border-right: none; }
+  .pricing-card.featured {
+    background: var(--white);
+    z-index: 2;
+    margin: -1px 0;
+  }
+  .pricing-card.featured .tier-name { color: var(--black); }
+  .pricing-card.featured .tier-price { color: var(--black); }
+  .pricing-card.featured .tier-period { color: var(--gray-400); }
+  .pricing-card.featured p { color: var(--gray-600); }
+  .pricing-card.featured .feature-list li { color: var(--gray-600); }
+  .pricing-card.featured .feature-list li::before { color: var(--black); }
+  .popular-badge {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--red); color: var(--white);
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 6px 20px;
+  }
+  .tier-name { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 24px; display: block; }
+  .tier-price { font-family: var(--font-display); font-size: 2.6rem; font-weight: 900; color: var(--white); line-height: 1; }
+  .tier-period { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-top: 6px; display: block; margin-bottom: 24px; }
+  .tier-tagline { font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-bottom: 32px; line-height: 1.6; }
+  .pricing-card.featured .tier-tagline { color: var(--gray-600); }
+  .feature-list { list-style: none; margin-bottom: 36px; display: flex; flex-direction: column; gap: 10px; }
+  .feature-list li { font-size: 0.875rem; color: rgba(255,255,255,0.6); display: flex; gap: 10px; align-items: flex-start; }
+  .feature-list li::before { content: '→'; color: rgba(255,255,255,0.3); flex-shrink: 0; margin-top: 1px; }
+  .pricing-card.featured .feature-list li::before { color: var(--red); }
+  .pricing-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 32px 0; }
+  .pricing-card.featured .pricing-divider { background: var(--gray-200); }
+
+  /* FINAL CTA */
+  .final-cta { background: var(--red); color: var(--white); text-align: center; }
+  .final-cta h2 { color: var(--white); }
+  .final-cta p { color: rgba(255,255,255,0.8); }
+  .final-cta .btn-white { background: var(--white); color: var(--red); display: inline-block; padding: 18px 44px; font-size: 1rem; font-weight: 700; border-radius: var(--radius); text-decoration: none; transition: transform 0.2s; }
+  .final-cta .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+
+  /* ─────────────────────────────────────────
+     MASTERCLASS PAGE
+  ───────────────────────────────────────── */
+  .mc-hero { background: var(--black); color: var(--white); padding: 80px 0; }
+  .mc-hero h1 { color: var(--white); letter-spacing: -1px; }
+  .mc-hero .lead { color: rgba(255,255,255,0.65); }
+  .mc-grid { display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: start; }
+  .mc-form-card {
+    background: var(--white); border-radius: 8px;
+    padding: 40px; position: sticky; top: 84px;
+  }
+  .mc-form-card h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+  .mc-form-card .form-sub { font-size: 0.82rem; color: var(--gray-400); margin-bottom: 24px; }
+  .mc-form-card .form-field { margin-bottom: 16px; }
+  .mc-form-card label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--black); }
+  .mc-form-card input {
+    width: 100%; border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius); padding: 12px 16px;
+    font-family: var(--font-body); font-size: 0.9rem;
+    transition: border-color 0.2s; outline: none;
+  }
+  .mc-form-card input:focus { border-color: var(--black); }
+  .mc-learn-list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin: 32px 0; }
+  .mc-learn-list li { display: flex; gap: 14px; align-items: flex-start; }
+  .mc-learn-list li .icon { color: var(--red); font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .mc-learn-list li .text h4 { font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; margin-bottom: 2px; }
+  .mc-learn-list li .text p { font-size: 0.82rem; margin: 0; }
+  .urgency-bar {
+    background: var(--red); color: var(--white);
+    text-align: center; padding: 12px;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .urgency-bar span { font-family: var(--font-mono); }
+  .social-proof-strip {
+    display: flex; gap: 32px; margin-top: 40px; flex-wrap: wrap;
+  }
+  .sp-item { text-align: center; }
+  .sp-num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: var(--white); display: block; }
+  .sp-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+  .countdown-box {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; padding: 20px 24px; margin-top: 24px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .countdown-box .cd-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+  .countdown-box .cd-time { font-family: var(--font-mono); font-size: 1.6rem; color: var(--red); font-weight: 500; }
+
+  /* WHAT YOU LEARN */
+  .learn-card {
+    border: 1px solid var(--gray-200); border-radius: 6px;
+    padding: 28px 32px; display: flex; gap: 20px;
+    transition: border-color 0.2s;
+  }
+  .learn-card:hover { border-color: var(--black); }
+  .learn-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .learn-card h4 { font-family: var(--font-body); font-weight: 700; margin-bottom: 6px; }
+  .learn-card p { font-size: 0.875rem; margin: 0; }
+
+  /* ─────────────────────────────────────────
+     HALL OF FAME PAGE
+  ───────────────────────────────────────── */
+  .hof-hero { background: var(--black); padding: 80px 0; text-align: center; }
+  .hof-hero h1 { color: var(--white); }
+  .hof-hero p { color: rgba(255,255,255,0.6); margin: 0 auto; max-width: 540px; }
+  .hof-stats { display: flex; justify-content: center; gap: 64px; margin-top: 48px; }
+  .hof-stat .num { font-family: var(--font-display); font-size: 2.8rem; font-weight: 900; color: var(--white); display: block; }
+  .hof-stat .label { font-size: 0.8rem; color: rgba(255,255,255,0.4); letter-spacing: 1px; text-transform: uppercase; }
+  .hof-full-card {
+    border: 1px solid var(--gray-200); border-radius: 6px;
+    padding: 36px; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hof-full-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.06); }
+  .hof-card-top { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; }
+  .hof-big-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--white);
+    flex-shrink: 0;
+  }
+  .hof-card-meta h3 { font-family: var(--font-body); font-weight: 700; font-size: 1.1rem; margin-bottom: 2px; }
+  .hof-card-meta .revenue { color: var(--red); font-weight: 700; font-size: 1.2rem; }
+  .hof-card-meta .loc { font-size: 0.8rem; color: var(--gray-400); }
+  .hof-story { font-size: 0.875rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 16px; font-style: italic; }
+  .hof-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hof-tag { background: var(--gray-100); font-size: 0.72rem; font-weight: 600; padding: 4px 12px; border-radius: 2px; color: var(--gray-600); }
+  .before-after {
+    background: var(--gray-100); border-radius: 6px; padding: 20px 24px;
+    margin: 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .ba-col h5 { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .ba-col.before h5 { color: var(--gray-400); }
+  .ba-col.after h5 { color: var(--red); }
+  .ba-col p { font-size: 0.82rem; margin: 0; }
+
+  /* ─────────────────────────────────────────
+     COURSES PAGE
+  ───────────────────────────────────────── */
+  .courses-hero { text-align: center; padding: 80px 0 48px; }
+  .courses-comparison { margin-top: 48px; display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 2px solid var(--black); }
+  .course-col { border-right: 1px solid var(--gray-200); position: relative; }
+  .course-col:last-child { border-right: none; }
+  .course-col.featured-col { border: 3px solid var(--black); margin: -2px; z-index: 2; }
+  .course-header { padding: 36px 32px; border-bottom: 1px solid var(--gray-200); }
+  .course-col.featured-col .course-header { background: var(--black); }
+  .course-col.featured-col .tier-name-c { color: rgba(255,255,255,0.5); }
+  .course-col.featured-col .tier-price-c { color: var(--white); }
+  .course-col.featured-col h4 { color: var(--white); }
+  .course-col.featured-col .popular-tag { display: inline-block; }
+  .popular-tag { display: none; background: var(--red); color: var(--white); font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; margin-bottom: 12px; }
+  .tier-name-c { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-400); display: block; margin-bottom: 8px; }
+  .tier-price-c { font-family: var(--font-display); font-size: 2rem; font-weight: 900; color: var(--black); display: block; }
+  .course-header h4 { font-family: var(--font-body); font-size: 0.85rem; color: var(--gray-600); font-weight: 400; margin-top: 8px; }
+  .course-features { padding: 28px 32px; }
+  .course-features ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .course-features ul li { font-size: 0.875rem; color: var(--gray-600); display: flex; gap: 10px; }
+  .course-features ul li .check { color: var(--red); font-weight: 700; flex-shrink: 0; }
+  .course-footer { padding: 24px 32px; border-top: 1px solid var(--gray-200); }
+  .course-col.featured-col .course-footer { border-top: 1px solid rgba(255,255,255,0.1); }
+  .value-stack {
+    background: var(--gray-100); border-radius: 6px;
+    padding: 32px; margin: 48px 0;
+  }
+  .value-stack h3 { margin-bottom: 24px; }
+  .vs-items { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .vs-item { background: var(--white); padding: 20px; border-radius: 4px; }
+  .vs-item .vs-value { font-family: var(--font-display); font-size: 1.2rem; font-weight: 900; color: var(--red); }
+  .vs-item .vs-label { font-size: 0.82rem; color: var(--gray-600); margin-top: 4px; }
+
+  /* ─────────────────────────────────────────
+     ABOUT PAGE
+  ───────────────────────────────────────── */
+  .about-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; padding: 96px 0; }
+  .about-img-placeholder {
+    aspect-ratio: 4/5; background: var(--black);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-img-placeholder::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, #111, #2a2a2a); }
+  .about-img-text { position: relative; z-index: 2; text-align: center; color: var(--white); }
+  .about-img-text .big-name { font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; display: block; }
+  .about-img-text .big-title { font-size: 0.85rem; color: rgba(255,255,255,0.5); letter-spacing: 2px; text-transform: uppercase; }
+  .about-credentials { display: flex; flex-direction: column; gap: 12px; margin: 32px 0; }
+  .credential { display: flex; gap: 12px; align-items: flex-start; }
+  .credential .dot { width: 8px; height: 8px; background: var(--red); border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+  .credential p { margin: 0; font-size: 0.9rem; }
+  .mission-block {
+    background: var(--black); color: var(--white); border-radius: 8px;
+    padding: 48px; margin: 0 0 48px;
+  }
+  .mission-block h3 { color: var(--white); font-size: 1.8rem; margin-bottom: 16px; }
+  .mission-block p { color: rgba(255,255,255,0.65); }
+
+  /* ─────────────────────────────────────────
+     THANK YOU PAGE
+  ───────────────────────────────────────── */
+  .ty-hero { text-align: center; padding: 80px 0 48px; }
+  .ty-check {
+    width: 80px; height: 80px; background: var(--black); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 32px;
+    font-size: 2rem; color: var(--white);
+  }
+  .ty-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin: 48px 0; }
+  .ty-step {
+    border: 1px solid var(--gray-200); border-radius: 6px;
+    padding: 32px 24px; text-align: center;
+  }
+  .ty-step-num {
+    width: 40px; height: 40px; background: var(--black); color: var(--white);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; margin: 0 auto 16px;
+  }
+  .ty-step h4 { font-family: var(--font-body); font-weight: 700; margin-bottom: 8px; }
+  .wa-box {
+    background: #25D366; color: var(--white); border-radius: 8px;
+    padding: 36px; text-align: center; margin: 32px 0;
+  }
+  .wa-box h3 { color: var(--white); font-family: var(--font-body); font-weight: 700; margin-bottom: 8px; }
+  .wa-box p { color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+  .wa-btn {
+    display: inline-flex; gap: 10px; align-items: center;
+    background: var(--white); color: #25D366;
+    padding: 14px 28px; border-radius: var(--radius);
+    font-weight: 700; text-decoration: none; font-size: 0.9rem;
+  }
+
+  /* ─────────────────────────────────────────
+     FOOTER
+  ───────────────────────────────────────── */
+  footer {
+    background: var(--black); color: rgba(255,255,255,0.5);
+    padding: 48px 0;
+    font-size: 0.82rem;
+  }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-logo { font-family: var(--font-display); font-size: 1.1rem; font-weight: 900; color: var(--white); }
+  .footer-logo span { color: var(--red); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ─────────────────────────────────────────
+     RESPONSIVE
+  ───────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-grid, .grid-2, .mc-grid, .about-hero { grid-template-columns: 1fr; }
+    .hero::before { display: none; }
+    .hero-visual { background: var(--black); padding: 40px 24px; margin-top: 32px; }
+    .grid-3, .pain-grid, .yt-grid, .pricing-grid, .courses-comparison, .ty-steps, .vs-items { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .pricing-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .hof-stats { gap: 32px; flex-wrap: wrap; justify-content: center; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+    .hero-proof { flex-wrap: wrap; gap: 24px; }
+    .social-proof-strip { justify-content: center; }
+    .courses-comparison { border: none; }
+    .course-col { border: 1px solid var(--gray-200); border-radius: 6px; margin-bottom: 16px; }
+    .course-col.featured-col { margin: 0 0 16px; }
+    .course-col.featured-col .course-header { border-radius: 6px 6px 0 0; }
+    .sticky-cta { flex-direction: column; gap: 8px; padding: 12px 16px; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .fade-up-2 { animation: fadeUp 0.6s 0.15s ease forwards; opacity: 0; }
+  .fade-up-3 { animation: fadeUp 0.6s 0.3s ease forwards; opacity: 0; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+  .pulse { animation: pulse 2s infinite; }
+</style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar" id="urgencyBar">
+  🔴 LIVE NOW: Free Food Business Masterclass — <span id="seatCount">47 seats</span> remaining &nbsp;|&nbsp;
+  <a href="https://abhi.coach/live" target="_blank" style="color:white;font-weight:800;text-decoration:underline;">Reserve Your Spot →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')"><span>CKN</span> Cloud Kitchen Network</a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('masterclass')" id="nav-masterclass">Free Masterclass</a></li>
+    <li><a onclick="showPage('hof')" id="nav-hof">Hall of Fame</a></li>
+    <li><a onclick="showPage('courses')" id="nav-courses">Courses</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+  </ul>
+  <a href="https://abhi.coach/live" target="_blank" class="nav-cta">Join Free Masterclass →</a>
+  <div class="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content" style="width:100%;">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-eyebrow">India's #1 Cloud Kitchen Training Program</span>
+          <h1 class="fade-up">Start a <em>Profitable</em> Food Business — Even if You've Never Run One Before</h1>
+          <p class="hero-sub fade-up-2">We give beginners, students, and aspiring entrepreneurs a complete system — from zero idea to running orders — with mentorship, training, and execution support at every step.</p>
+          <div class="hero-cta-group fade-up-3">
+            <a href="https://abhi.coach/live" target="_blank" class="btn-primary">Join Free Masterclass →</a>
+            <button class="btn-outline" onclick="showPage('courses')">View Programs</button>
+          </div>
+          <div class="hero-proof">
+            <div class="hero-stat">
+              <span class="num">2,400+</span>
+              <span class="label">Students Trained</span>
+            </div>
+            <div class="hero-stat">
+              <span class="num">₹50Cr+</span>
+              <span class="label">Revenue Generated</span>
+            </div>
+            <div class="hero-stat">
+              <span class="num">200+</span>
+              <span class="label">Active Food Businesses</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="free-badge">100% Free</div>
+          <div class="hero-masterclass-cta">Food Business Masterclass</div>
+          <div class="hero-masterclass-sub">Learn to start a profitable cloud kitchen in 90 minutes</div>
+          <div class="hero-card">
+            <div class="card-label">What You'll Learn</div>
+            <div class="card-value">The Complete System</div>
+            <div class="card-sub">From kitchen setup → first orders → ₹1L/month</div>
+          </div>
+          <div class="hero-card">
+            <div class="card-label">Who This Is For</div>
+            <div class="card-value">Beginners Welcome</div>
+            <div class="card-sub">No experience needed. Just ambition.</div>
+          </div>
+          <a href="https://abhi.coach/live" target="_blank" class="btn-primary" style="width:100%;text-align:center;margin-top:8px;">Reserve My Free Seat →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem-section section">
+    <div class="container">
+      <span class="section-tag" style="color:rgba(255,100,100,0.9);">The Real Problem</span>
+      <h2 style="color:white;max-width:600px;">Most People Who Want to Start a Food Business Never Actually Do It.</h2>
+      <p style="color:rgba(255,255,255,0.55);margin-top:16px;max-width:580px;">Not because they lack passion or money. Because they're stuck in confusion, overwhelmed by options, and have no one to show them the exact path.</p>
+      <div class="pain-grid">
+        <div class="pain-item">
+          <span class="pain-num">01</span>
+          <div class="pain-title">No Clear Starting Point</div>
+          <div class="pain-desc">YouTube has 1000 videos. Everyone says something different. You spend months watching, learning nothing actionable.</div>
+        </div>
+        <div class="pain-item">
+          <span class="pain-num">02</span>
+          <div class="pain-title">Fear of Losing Money</div>
+          <div class="pain-desc">Investing savings without a proven system is terrifying. One wrong decision and months of effort go to zero.</div>
+        </div>
+        <div class="pain-item">
+          <span class="pain-num">03</span>
+          <div class="pain-title">No Mentor or Network</div>
+          <div class="pain-desc">You're figuring out alone what others solved years ago. Without guidance, every mistake costs you time and money.</div>
+        </div>
+        <div class="pain-item">
+          <span class="pain-num">04</span>
+          <div class="pain-title">Platform Confusion</div>
+          <div class="pain-desc">Swiggy, Zomato, ONDC — what do you list on? How do you rank? Nobody explains this clearly.</div>
+        </div>
+        <div class="pain-item">
+          <span class="pain-num">05</span>
+          <div class="pain-title">The "What If It Fails" Loop</div>
+          <div class="pain-desc">Overthinking keeps you paralyzed. You wait for the perfect moment. The perfect moment never comes.</div>
+        </div>
+        <div class="pain-item">
+          <span class="pain-num">06</span>
+          <div class="pain-title">Execution Gap</div>
+          <div class="pain-desc">You know you WANT to do it. You just don't know HOW. Knowledge without a structured system goes nowhere.</div>
+        </div>
+      </div>
+      <div class="solution-bridge">
+        <h3>There's a better way. And it starts in 90 minutes.</h3>
+        <p style="margin-top:8px;">We've taken everything that works — tested across 2,400+ students and 200+ live businesses — and packed it into one free masterclass. No fluff. Just the exact roadmap from zero to your first profitable cloud kitchen.</p>
+        <a href="https://abhi.coach/live" target="_blank" class="btn-primary" style="margin-top:24px;display:inline-block;">Get the Free Roadmap →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM -->
+  <section class="section">
+    <div class="container">
+      <span class="section-tag">Our System</span>
+      <div class="grid-2">
+        <div>
+          <h2>A Proven 4-Phase System That Takes You From Idea to Income</h2>
+          <p class="lead" style="margin-top:16px;">We don't teach theory. Every module maps directly to a business action — setup, launch, grow, scale. In that order. Every time.</p>
+        </div>
+        <div style="text-align:right">
+          <button onclick="showPage('masterclass')" class="btn-outline">See Full Program →</button>
+        </div>
+      </div>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Concept & Kitchen Setup</h3>
+            <p>Choose the right food concept for your city and budget. Set up a compliant, cost-effective cloud kitchen in less time than you think. We give you vendor lists, equipment guides, and location frameworks.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Platform Launch & Menu Engineering</h3>
+            <p>List strategically on Swiggy, Zomato, and ONDC. Build a menu designed to rank, convert, and maximise average order value from Day 1. No guessing — we show you exactly what works.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Operations & Execution Systems</h3>
+            <p>SOP templates, staff management, packaging, quality control — all the backend systems that keep your kitchen running without you being physically present 24/7.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>Growth, Reviews & Revenue Scaling</h3>
+            <p>Master the algorithm. Drive reviews. Run offers that actually work. Expand to multiple brands from one kitchen. This is where ₹1L/month becomes ₹5L/month.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUTUBE -->
+  <section class="yt-section section-sm">
+    <div class="container">
+      <span class="section-tag">Free Knowledge</span>
+      <div class="grid-2" style="margin-bottom:40px;">
+        <div>
+          <h2>Hundreds of Free Videos to Get You Started</h2>
+          <p style="margin-top:12px;">Our YouTube channel has helped thousands of people understand cloud kitchens before spending a single rupee. Watch, learn, and when you're ready — join the program.</p>
+        </div>
+        <div style="display:flex;align-items:flex-end;justify-content:flex-end;">
+          <a href="https://www.youtube.com/@CloudKitchenNetwork" target="_blank" class="btn-outline">Visit Channel →</a>
+        </div>
+      </div>
+      <div class="yt-grid">
+        <div class="yt-card" onclick="window.open('https://www.youtube.com/@CloudKitchenNetwork','_blank')">
+          <div class="yt-thumb">
+            <div class="yt-thumb-bg">
+              <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a0000,#3d0000);"></div>
+              <div style="position:relative;z-index:1;text-align:center;padding:20px;">
+                <div style="font-family:var(--font-display);font-size:1.1rem;color:white;line-height:1.3;">How I Made ₹1 Lakh<br>in My First Month</div>
+              </div>
+            </div>
+            <div class="yt-play"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            <div class="yt-thumb-text">Cloud Kitchen Network</div>
+          </div>
+          <div class="yt-info">
+            <h4>From 0 to ₹1 Lakh/Month — My Cloud Kitchen Journey</h4>
+            <p>4.2L views · Real numbers, real story</p>
+          </div>
+        </div>
+        <div class="yt-card" onclick="window.open('https://www.youtube.com/@CloudKitchenNetwork','_blank')">
+          <div class="yt-thumb">
+            <div class="yt-thumb-bg">
+              <div style="position:absolute;inset:0;background:linear-gradient(135deg,#001a0a,#003d1a);"></div>
+              <div style="position:relative;z-index:1;text-align:center;padding:20px;">
+                <div style="font-family:var(--font-display);font-size:1.1rem;color:white;line-height:1.3;">Swiggy vs Zomato<br>Which is Better?</div>
+              </div>
+            </div>
+            <div class="yt-play"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            <div class="yt-thumb-text">Cloud Kitchen Network</div>
+          </div>
+          <div class="yt-info">
+            <h4>Swiggy vs Zomato: Complete Breakdown for Cloud Kitchen Owners</h4>
+            <p>2.8L views · The video everyone asks about</p>
+          </div>
+        </div>
+        <div class="yt-card" onclick="window.open('https://www.youtube.com/@CloudKitchenNetwork','_blank')">
+          <div class="yt-thumb">
+            <div class="yt-thumb-bg">
+              <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a1000,#3d2800);"></div>
+              <div style="position:relative;z-index:1;text-align:center;padding:20px;">
+                <div style="font-family:var(--font-display);font-size:1.1rem;color:white;line-height:1.3;">₹50,000 Cloud Kitchen<br>Setup Guide</div>
+              </div>
+            </div>
+            <div class="yt-play"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            <div class="yt-thumb-text">Cloud Kitchen Network</div>
+          </div>
+          <div class="yt-info">
+            <h4>Start a Cloud Kitchen for Under ₹50,000 — Complete Setup Guide</h4>
+            <p>3.5L views · Most-saved video on the channel</p>
+          </div>
+        </div>
+      </div>
+      <div class="yt-bottom">
+        <p style="font-size:0.85rem;color:var(--gray-400);">Want everything organised and taught step-by-step?</p>
+        <a href="https://abhi.coach/live" target="_blank" class="btn-primary" style="margin-top:12px;display:inline-block;">Join the Free Masterclass →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALL OF FAME PREVIEW -->
+  <section class="section" style="background:var(--gray-100);">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:48px;">
+        <span class="section-tag">Hall of Fame</span>
+        <h2>Real Students. Real Businesses. Real Results.</h2>
+        <p style="margin-top:12px;max-width:500px;margin-left:auto;margin-right:auto;">These aren't success stories we curated. They're normal people who followed the system.</p>
+      </div>
+      <div class="grid-3">
+        <div class="hof-card">
+          <div class="hof-avatar red-bg">P</div>
+          <div class="hof-name">Priya S.</div>
+          <div class="hof-revenue">₹2.1L/month</div>
+          <div class="hof-location">📍 Bengaluru · Homestyle Meals</div>
+          <div class="hof-quote">"I was a homemaker with zero business experience. CKN gave me a system I could follow. 8 months later, I have a team of 4."</div>
+          <div class="hof-time">Started 11 months ago</div>
+        </div>
+        <div class="hof-card">
+          <div class="hof-avatar" style="background:#1a1a2e;">R</div>
+          <div class="hof-name">Rahul M.</div>
+          <div class="hof-revenue">₹85,000/month</div>
+          <div class="hof-location">📍 Pune · Biryani Brand</div>
+          <div class="hof-quote">"I was working a 9-5 that I hated. Started on weekends. Quit my job in 5 months. Best decision I've ever made."</div>
+          <div class="hof-time">Started 9 months ago</div>
+        </div>
+        <div class="hof-card">
+          <div class="hof-avatar gold-bg">A</div>
+          <div class="hof-name">Aisha K.</div>
+          <div class="hof-revenue">₹1.4L/month</div>
+          <div class="hof-location">📍 Hyderabad · Healthy Tiffin</div>
+          <div class="hof-quote">"I was 22, a fresh graduate with no idea what to do. CKN helped me start something real. I earn more than my MBA batchmates now."</div>
+          <div class="hof-time">Started 13 months ago</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:40px;">
+        <button onclick="showPage('hof')" class="btn-outline">See All Success Stories →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING PREVIEW -->
+  <section class="pricing-section section">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:0;">
+        <span class="section-tag" style="color:rgba(255,100,100,0.9);">Our Programs</span>
+        <h2 style="color:white;max-width:600px;margin:0 auto;">Choose the Level of Support You Need</h2>
+        <p class="lead" style="margin-top:16px;color:rgba(255,255,255,0.55);margin-left:auto;margin-right:auto;text-align:center;">Start free. Upgrade when you're ready. Every program is built to produce a running, profitable food business.</p>
+      </div>
+      <div class="pricing-grid">
+        <!-- SILVER -->
+        <div class="pricing-card">
+          <span class="tier-name">Silver</span>
+          <div class="tier-price">₹25,000</div>
+          <span class="tier-period">One-time · Lifetime access</span>
+          <p class="tier-tagline">The complete self-paced course to build your cloud kitchen from scratch.</p>
+          <ul class="feature-list">
+            <li>Full video course library (40+ hours)</li>
+            <li>Platform listing & ranking frameworks</li>
+            <li>Menu engineering templates</li>
+            <li>SOP documents & checklists</li>
+            <li>Community access</li>
+            <li>Monthly group Q&A</li>
+          </ul>
+          <div class="pricing-divider"></div>
+          <a href="https://academy.cloudkitchennetwork.com/web/checkout/691d86d0274820516cc3339d" target="_blank" class="btn-outline" style="width:100%;text-align:center;color:white;border-color:rgba(255,255,255,0.3);">Get Silver →</a>
+        </div>
+
+        <!-- GOLD (FEATURED) -->
+        <div class="pricing-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <span class="tier-name">Gold</span>
+          <div class="tier-price">₹50,000</div>
+          <span class="tier-period">One-time · Lifetime access</span>
+          <p class="tier-tagline">Everything in Silver — plus direct mentorship, live sessions, and accountability systems.</p>
+          <ul class="feature-list">
+            <li>Everything in Silver</li>
+            <li>Weekly LIVE group mentorship calls</li>
+            <li>1-on-1 onboarding session</li>
+            <li>Direct mentor access via Slack</li>
+            <li>Business plan review & feedback</li>
+            <li>Vendor & supplier network</li>
+            <li>Platform account setup support</li>
+            <li>Priority Hall of Fame eligibility</li>
+          </ul>
+          <div class="pricing-divider" style="background:var(--gray-200);"></div>
+          <a href="https://academy.cloudkitchennetwork.com/l/c1364473b6" target="_blank" class="btn-primary" style="width:100%;text-align:center;">Get Gold — Most Popular →</a>
+        </div>
+
+        <!-- PLATINUM -->
+        <div class="pricing-card">
+          <span class="tier-name">Platinum</span>
+          <div class="tier-price">₹3,00,000</div>
+          <span class="tier-period">Per year · Full partnership</span>
+          <p class="tier-tagline">Done-with-you execution. We help build, launch, and grow your business alongside you.</p>
+          <ul class="feature-list">
+            <li>Everything in Gold</li>
+            <li>Dedicated business mentor</li>
+            <li>Weekly 1-on-1 strategy sessions</li>
+            <li>Done-with-you launch execution</li>
+            <li>P&L review and financial planning</li>
+            <li>Multi-brand expansion support</li>
+            <li>Exclusive Platinum cohort access</li>
+            <li>Direct investment readiness support</li>
+          </ul>
+          <div class="pricing-divider"></div>
+          <a href="https://academy.cloudkitchennetwork.com/web/checkout/691d9bb8470a25ffa22857f7" target="_blank" class="btn-primary" style="width:100%;text-align:center;">Apply for Platinum →</a>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <p style="color:rgba(255,255,255,0.4);font-size:0.85rem;">Not sure which is right for you? Start with the free masterclass — we'll help you decide.</p>
+        <a href="https://abhi.coach/live" target="_blank" style="color:rgba(255,255,255,0.7);font-size:0.85rem;text-decoration:underline;">Join Free Masterclass First →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta section">
+    <div class="container" style="text-align:center;">
+      <span class="section-tag" style="color:rgba(255,255,255,0.6);">Ready to Begin?</span>
+      <h2 style="max-width:540px;margin:0 auto 16px;">Your Food Business Starts With One Decision.</h2>
+      <p style="max-width:440px;margin:0 auto 36px;">Stop waiting for the perfect moment. Join 2,400+ students who started exactly where you are now.</p>
+      <a href="https://abhi.coach/live" target="_blank" class="btn-white">Join the Free Masterclass — 100% Free →</a>
+      <p style="margin-top:16px;font-size:0.8rem;color:rgba(255,255,255,0.5);">No credit card. No commitment. Just clarity.</p>
+    </div>
+  </section>
+
+</div><!-- end home -->
+
+
+<!-- ════════════════════════════════════════
+     MASTERCLASS PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-masterclass">
+
+  <section class="mc-hero">
+    <div class="container">
+      <div class="mc-grid">
+        <div>
+          <div class="free-badge">100% Free — Live Masterclass</div>
+          <h1 style="margin-top:20px;">How to Start a Profitable Cloud Kitchen in 2024 — Even With No Experience</h1>
+          <p class="lead" style="margin-top:20px;">A 90-minute live session where we walk you through the exact system our students use to go from zero to ₹1 lakh/month — step by step.</p>
+          <div class="social-proof-strip">
+            <div class="sp-item"><span class="sp-num">2,400+</span><span class="sp-label">Attended</span></div>
+            <div class="sp-item"><span class="sp-num">4.9★</span><span class="sp-label">Rating</span></div>
+            <div class="sp-item"><span class="sp-num">90</span><span class="sp-label">Minutes</span></div>
+          </div>
+          <div class="countdown-box" style="margin-top:32px;">
+            <div>
+              <span class="cd-label">Next Session Starts In</span>
+              <span class="cd-time" id="countdownTimer">02:47:33</span>
+            </div>
+            <div style="flex:1">
+              <p style="color:rgba(255,255,255,0.6);font-size:0.82rem;margin:0;line-height:1.5;">Seats are limited. We cap attendance to ensure quality interaction with every participant.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="mc-form-card">
+            <div class="tag-pill red" style="margin-bottom:16px;display:inline-block;">Reserve Your Seat — Free</div>
+            <h3>Join the Food Business Masterclass</h3>
+            <div class="form-sub">Takes 30 seconds. No spam ever.</div>
+            <div class="form-field">
+              <label>Your Full Name</label>
+              <input type="text" placeholder="e.g. Rahul Sharma">
+            </div>
+            <div class="form-field">
+              <label>WhatsApp Number</label>
+              <input type="tel" placeholder="+91 98765 43210">
+            </div>
+            <div class="form-field">
+              <label>City</label>
+              <input type="text" placeholder="e.g. Mumbai, Delhi, Bengaluru">
+            </div>
+            <a href="https://abhi.coach/live" target="_blank" class="btn-primary" style="width:100%;text-align:center;display:block;margin-top:20px;">Reserve My Free Seat →</a>
+            <p style="font-size:0.75rem;color:var(--gray-400);text-align:center;margin-top:12px;">🔒 Your information is 100% safe. We never share or sell your data.</p>
+            <div style="border-top:1px solid var(--gray-200);margin-top:16px;padding-top:16px;">
+              <p style="font-size:0.78rem;color:var(--gray-400);margin:0;text-align:center;">⚡ <strong style="color:var(--black);">47 people</strong> registered in the last 2 hours</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU'LL LEARN -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:48px;">
+        <span class="section-tag">Masterclass Curriculum</span>
+        <h2>What You'll Walk Away With</h2>
+        <p style="margin-top:12px;">This isn't a vague overview. This is a 90-minute execution roadmap.</p>
+      </div>
+      <div class="grid-2" style="gap:20px;">
+        <div class="learn-card">
+          <div class="learn-icon">🗺️</div>
+          <div>
+            <h4>The Cloud Kitchen Opportunity in India</h4>
+            <p>Why 2024 is the best time to enter. Market data, city-wise demand analysis, and where the real money is hiding.</p>
+          </div>
+        </div>
+        <div class="learn-card">
+          <div class="learn-icon">💡</div>
+          <div>
+            <h4>Choosing the Right Food Concept</h4>
+            <p>The framework to pick a concept that sells in YOUR city — not just what's trendy nationally. Avoid the #1 mistake beginners make.</p>
+          </div>
+        </div>
+        <div class="learn-card">
+          <div class="learn-icon">🏗️</div>
+          <div>
+            <h4>Kitchen Setup Under ₹50,000</h4>
+            <p>Equipment lists, vendor contacts, FSSAI registration — the complete low-cost setup roadmap most people waste months figuring out.</p>
+          </div>
+        </div>
+        <div class="learn-card">
+          <div class="learn-icon">📱</div>
+          <div>
+            <h4>Platform Strategy: Swiggy, Zomato & ONDC</h4>
+            <p>How to list, what to charge, how to rank, and how to get your first 100 orders faster than you think is possible.</p>
+          </div>
+        </div>
+        <div class="learn-card">
+          <div class="learn-icon">📈</div>
+          <div>
+            <h4>The ₹1L/Month Revenue Roadmap</h4>
+            <p>Exactly what our top students did in months 1–6 to hit this milestone. With timelines, milestones, and revenue projections.</p>
+          </div>
+        </div>
+        <div class="learn-card">
+          <div class="learn-icon">🎯</div>
+          <div>
+            <h4>Live Q&A — Your Questions Answered</h4>
+            <p>The last 20 minutes are yours. Bring your specific situation. We answer every question on the call.</p>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:48px;padding:40px;background:var(--gray-100);border-radius:6px;">
+        <h3 style="margin-bottom:8px;">This Masterclass Is Free. Always Will Be.</h3>
+        <p style="max-width:440px;margin:0 auto 24px;">We believe in proving value before asking for commitment. The free masterclass is the first step — and for many students, it's everything they needed.</p>
+        <a href="https://abhi.coach/live" target="_blank" class="btn-primary">Reserve My Seat — It's Free →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IS THIS FOR -->
+  <section class="section-sm" style="background:var(--black);">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-tag" style="color:rgba(255,100,100,0.9);">This Is For You If...</span>
+          <h2 style="color:white;">You're Ready to Build Something Real</h2>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:24px;">
+            <li style="color:rgba(255,255,255,0.7);font-size:0.9rem;display:flex;gap:12px;"><span style="color:var(--red);">✓</span> You've thought about starting a food business but don't know where to start</li>
+            <li style="color:rgba(255,255,255,0.7);font-size:0.9rem;display:flex;gap:12px;"><span style="color:var(--red);">✓</span> You're a student or working professional who wants an income stream that you control</li>
+            <li style="color:rgba(255,255,255,0.7);font-size:0.9rem;display:flex;gap:12px;"><span style="color:var(--red);">✓</span> You love food and want to turn that passion into a profitable business</li>
+            <li style="color:rgba(255,255,255,0.7);font-size:0.9rem;display:flex;gap:12px;"><span style="color:var(--red);">✓</span> You have ₹50,000–₹2,00,000 to invest and want to do it correctly</li>
+            <li style="color:rgba(255,255,255,0.7);font-size:0.9rem;display:flex;gap:12px;"><span style="color:var(--red);">✓</span> You're done watching and ready to execute</li>
+          </ul>
+          <a href="https://abhi.coach/live" target="_blank" class="btn-primary" style="margin-top:32px;display:inline-block;">That's Me — Register Free →</a>
+        </div>
+        <div>
+          <span class="section-tag" style="color:rgba(255,100,100,0.9);">This Is NOT For You If...</span>
+          <h2 style="color:white;">You're Looking for a Shortcut</h2>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:24px;">
+            <li style="color:rgba(255,255,255,0.4);font-size:0.9rem;display:flex;gap:12px;"><span style="color:rgba(255,255,255,0.2);">✗</span> You want overnight success with zero effort</li>
+            <li style="color:rgba(255,255,255,0.4);font-size:0.9rem;display:flex;gap:12px;"><span style="color:rgba(255,255,255,0.2);">✗</span> You're not willing to invest time in learning the system</li>
+            <li style="color:rgba(255,255,255,0.4);font-size:0.9rem;display:flex;gap:12px;"><span style="color:rgba(255,255,255,0.2);">✗</span> You're looking for a get-rich-quick scheme</li>
+            <li style="color:rgba(255,255,255,0.4);font-size:0.9rem;display:flex;gap:12px;"><span style="color:rgba(255,255,255,0.2);">✗</span> You already have 5 years of cloud kitchen experience</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end masterclass -->
+
+
+<!-- ════════════════════════════════════════
+     HALL OF FAME PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-hof">
+
+  <section class="hof-hero">
+    <div class="container">
+      <span class="section-tag" style="color:rgba(255,100,100,0.9);display:block;text-align:center;">Proof Over Promises</span>
+      <h1>Hall of Fame</h1>
+      <p style="margin-top:16px;">Every name here is a real business. A real family. A real decision that changed everything.</p>
+      <div class="hof-stats">
+        <div class="hof-stat"><span class="num">2,400+</span><span class="label">Students Trained</span></div>
+        <div class="hof-stat"><span class="num">₹50Cr+</span><span class="label">Revenue Generated</span></div>
+        <div class="hof-stat"><span class="num">200+</span><span class="label">Active Businesses</span></div>
+        <div class="hof-stat"><span class="num">94%</span><span class="label">Success Rate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="gap:28px;">
+
+        <div class="hof-full-card">
+          <div class="hof-card-top">
+            <div class="hof-big-avatar" style="background:#c0392b;">P</div>
+            <div class="hof-card-meta">
+              <h3>Priya S.</h3>
+              <div class="revenue">₹2,10,000/month</div>
+              <div class="loc">📍 Bengaluru · Homestyle Meals</div>
+            </div>
+          </div>
+          <div class="before-after">
+            <div class="ba-col before"><h5>Before</h5><p>Homemaker with no business experience. Dependent on spouse's income.</p></div>
+            <div class="ba-col after"><h5>After</h5><p>Running 3 brands from 1 kitchen. Team of 4. Fully self-employed.</p></div>
+          </div>
+          <div class="hof-story">"I attended the masterclass skeptically. My husband didn't believe it would work. 11 months later I earn more than him. The CKN system gave me step-by-step clarity — I never felt lost, even in the hard months."</div>
+          <div class="hof-tags">
+            <span class="hof-tag">Gold Member</span>
+            <span class="hof-tag">11 Months</span>
+            <span class="hof-tag">3 Brands</span>
+            <span class="hof-tag">Swiggy Top Rated</span>
+          </div>
+        </div>
+
+        <div class="hof-full-card">
+          <div class="hof-card-top">
+            <div class="hof-big-avatar" style="background:#1a237e;">R</div>
+            <div class="hof-card-meta">
+              <h3>Rahul M.</h3>
+              <div class="revenue">₹85,000/month</div>
+              <div class="loc">📍 Pune · Biryani Brand</div>
+            </div>
+          </div>
+          <div class="before-after">
+            <div class="ba-col before"><h5>Before</h5><p>Software engineer. Hated his job. ₹45K salary. No entrepreneurial experience.</p></div>
+            <div class="ba-col after"><h5>After</h5><p>Full-time founder. Quit job in 5 months. Targeting ₹1.5L by Q4.</p></div>
+          </div>
+          <div class="hof-story">"I used to spend my lunch breaks watching CKN's YouTube. One day I just joined the masterclass. Best lunch break of my life. The community and mentorship kept me accountable even when it was slow."</div>
+          <div class="hof-tags">
+            <span class="hof-tag">Silver Member</span>
+            <span class="hof-tag">9 Months</span>
+            <span class="hof-tag">Ex-Corporate</span>
+            <span class="hof-tag">Zomato Verified</span>
+          </div>
+        </div>
+
+        <div class="hof-full-card">
+          <div class="hof-card-top">
+            <div class="hof-big-avatar" style="background:#c9a227;">A</div>
+            <div class="hof-card-meta">
+              <h3>Aisha K.</h3>
+              <div class="revenue">₹1,40,000/month</div>
+              <div class="loc">📍 Hyderabad · Healthy Tiffin Service</div>
+            </div>
+          </div>
+          <div class="before-after">
+            <div class="ba-col before"><h5>Before</h5><p>22-year-old fresh graduate. No idea what to do. Confused about career.</p></div>
+            <div class="ba-col after"><h5>After</h5><p>Founded a brand. 200 daily tiffin subscribers. Building second brand now.</p></div>
+          </div>
+          <div class="hof-story">"My parents wanted me to get a job. I told them to give me 6 months. Those 6 months in CKN's Gold program changed my life. I now earn more than most of my MBA friends and I'm 22."</div>
+          <div class="hof-tags">
+            <span class="hof-tag">Gold Member</span>
+            <span class="hof-tag">13 Months</span>
+            <span class="hof-tag">Age 22</span>
+            <span class="hof-tag">200+ Subscribers</span>
+          </div>
+        </div>
+
+        <div class="hof-full-card">
+          <div class="hof-card-top">
+            <div class="hof-big-avatar" style="background:#2e7d32;">V</div>
+            <div class="hof-card-meta">
+              <h3>Vikram T.</h3>
+              <div class="revenue">₹4,20,000/month</div>
+              <div class="loc">📍 Chennai · Multi-Brand Kitchen</div>
+            </div>
+          </div>
+          <div class="before-after">
+            <div class="ba-col before"><h5>Before</h5><p>Failed 2 restaurant attempts. Lost ₹8 lakhs. Dejected. Ready to quit food industry.</p></div>
+            <div class="ba-col after"><h5>After</h5><p>5 brands, 1 kitchen. Platinum member. Planning franchise expansion in 2024.</p></div>
+          </div>
+          <div class="hof-story">"I failed twice in the restaurant business. Traditional restaurants nearly broke me. Cloud kitchen with the CKN system was completely different — lower risk, higher margin, data-driven. I went from loss to ₹4L/month in 14 months."</div>
+          <div class="hof-tags">
+            <span class="hof-tag">Platinum Member</span>
+            <span class="hof-tag">14 Months</span>
+            <span class="hof-tag">5 Brands</span>
+            <span class="hof-tag">Franchise Planning</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="text-align:center;margin-top:64px;padding:48px;background:var(--black);border-radius:8px;">
+        <h2 style="color:white;max-width:500px;margin:0 auto 16px;">Your Story Could Be Here Next</h2>
+        <p style="color:rgba(255,255,255,0.55);max-width:400px;margin:0 auto 32px;">Every student in this Hall of Fame started exactly where you are now — with just a question and a decision.</p>
+        <a href="https://abhi.coach/live" target="_blank" class="btn-primary">Start With the Free Masterclass →</a>
+      </div>
+    </div>
+  </section>
+</div><!-- end hof -->
+
+
+<!-- ════════════════════════════════════════
+     COURSES PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-courses">
+
+  <section class="courses-hero section-sm">
+    <div class="container">
+      <span class="section-tag">Programs & Pricing</span>
+      <h1 style="max-width:640px;margin:0 auto 16px;">Built for One Purpose: Your Business Actually Launches</h1>
+      <p style="max-width:520px;margin:0 auto;color:var(--gray-600);">Three programs. One goal. We've designed each tier around a specific stage of your journey — from self-paced learning to full done-with-you execution.</p>
+    </div>
+  </section>
+
+  <!-- VALUE STACK -->
+  <section class="section-sm" style="background:var(--gray-100);">
+    <div class="container">
+      <div class="value-stack">
+        <h3>What's Included Across All Programs</h3>
+        <div class="vs-items">
+          <div class="vs-item">
+            <div class="vs-value">40+</div>
+            <div class="vs-label">Hours of Video Training</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-value">25+</div>
+            <div class="vs-label">Done-For-You Templates & SOPs</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-value">Lifetime</div>
+            <div class="vs-label">Access to Updates</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-value">2,400+</div>
+            <div class="vs-label">Community of Operators</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-value">₹50Cr+</div>
+            <div class="vs-label">Proven Revenue System</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-value">Zero</div>
+            <div class="vs-label">Prior Experience Needed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE COMPARISON -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:40px;">
+        <h2>Compare Programs</h2>
+        <p style="margin-top:8px;">All three include the core system. The difference is the level of support.</p>
+      </div>
+      <div class="courses-comparison">
+
+        <!-- SILVER -->
+        <div class="course-col">
+          <div class="course-header">
+            <span class="tier-name-c">Silver</span>
+            <span class="tier-price-c">₹25,000</span>
+            <h4>One-time payment. Lifetime access.</h4>
+          </div>
+          <div class="course-features">
+            <p style="font-size:0.82rem;color:var(--gray-400);margin-bottom:16px;font-weight:600;letter-spacing:0.5px;">PERFECT FOR</p>
+            <p style="font-size:0.875rem;margin-bottom:20px;">Self-starters who learn fast, execute independently, and want the complete framework without ongoing mentorship.</p>
+            <ul>
+              <li><span class="check">✓</span> Complete video course (40+ hours)</li>
+              <li><span class="check">✓</span> Platform strategy modules</li>
+              <li><span class="check">✓</span> Menu engineering system</li>
+              <li><span class="check">✓</span> Kitchen setup guide & vendor list</li>
+              <li><span class="check">✓</span> SOP templates & checklists</li>
+              <li><span class="check">✓</span> Community forum access</li>
+              <li><span class="check">✓</span> Monthly group Q&A</li>
+              <li><span class="check">✓</span> FSSAI & legal setup guide</li>
+              <li style="color:var(--gray-300);"><span style="color:var(--gray-300);">—</span> 1-on-1 mentorship</li>
+              <li style="color:var(--gray-300);"><span style="color:var(--gray-300);">—</span> Weekly live calls</li>
+              <li style="color:var(--gray-300);"><span style="color:var(--gray-300);">—</span> Direct mentor access</li>
+            </ul>
+          </div>
+          <div class="course-footer">
+            <a href="https://academy.cloudkitchennetwork.com/web/checkout/691d86d0274820516cc3339d" target="_blank" class="btn-outline" style="width:100%;text-align:center;display:block;">Enroll in Silver →</a>
+          </div>
+        </div>
+
+        <!-- GOLD (FEATURED) -->
+        <div class="course-col featured-col">
+          <div class="course-header">
+            <span class="popular-tag">⭐ Most Popular — 68% Choose This</span>
+            <span class="tier-name-c">Gold</span>
+            <span class="tier-price-c">₹50,000</span>
+            <h4>One-time payment. Lifetime access.</h4>
+          </div>
+          <div class="course-features">
+            <p style="font-size:0.82rem;color:var(--gray-400);margin-bottom:16px;font-weight:600;letter-spacing:0.5px;">PERFECT FOR</p>
+            <p style="font-size:0.875rem;margin-bottom:20px;">People who want a mentor in their corner — to keep them accountable, answer specific questions, and push them through the hard parts.</p>
+            <ul>
+              <li><span class="check">✓</span> Everything in Silver</li>
+              <li><span class="check">✓</span> Weekly LIVE group mentorship calls</li>
+              <li><span class="check">✓</span> 1-on-1 onboarding strategy session</li>
+              <li><span class="check">✓</span> Direct Slack access to mentor</li>
+              <li><span class="check">✓</span> Business plan review & feedback</li>
+              <li><span class="check">✓</span> Vendor & supplier network access</li>
+              <li><span class="check">✓</span> Platform account setup support</li>
+              <li><span class="check">✓</span> Dedicated launch accountability</li>
+              <li><span class="check">✓</span> Priority Hall of Fame eligibility</li>
+              <li><span class="check">✓</span> Profitability analysis template</li>
+              <li style="color:var(--gray-400);"><span style="color:var(--gray-300);">—</span> Done-with-you execution</li>
+            </ul>
+          </div>
+          <div class="course-footer" style="background:var(--black);">
+            <a href="https://academy.cloudkitchennetwork.com/l/c1364473b6" target="_blank" class="btn-primary" style="width:100%;text-align:center;display:block;">Enroll in Gold — Most Popular →</a>
+            <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);text-align:center;margin-top:8px;">68% of students choose Gold</p>
+          </div>
+        </div>
+
+        <!-- PLATINUM -->
+        <div class="course-col">
+          <div class="course-header">
+            <span class="tier-name-c">Platinum</span>
+            <span class="tier-price-c">₹3,00,000</span>
+            <h4>Annual. Full partnership model.</h4>
+          </div>
+          <div class="course-features">
+            <p style="font-size:0.82rem;color:var(--gray-400);margin-bottom:16px;font-weight:600;letter-spacing:0.5px;">PERFECT FOR</p>
+            <p style="font-size:0.875rem;margin-bottom:20px;">Serious entrepreneurs who want a dedicated co-pilot — someone building alongside them, reviewing every decision, and driving results.</p>
+            <ul>
+              <li><span class="check">✓</span> Everything in Gold</li>
+              <li><span class="check">✓</span> Dedicated personal business mentor</li>
+              <li><span class="check">✓</span> Weekly 1-on-1 strategy sessions</li>
+              <li><span class="check">✓</span> Done-with-you launch execution</li>
+              <li><span class="check">✓</span> Full P&L review & financial planning</li>
+              <li><span class="check">✓</span> Multi-brand expansion support</li>
+              <li><span class="check">✓</span> Exclusive Platinum cohort access</li>
+              <li><span class="check">✓</span> Investor & funding readiness</li>
+              <li><span class="check">✓</span> Franchise structuring support</li>
+              <li><span class="check">✓</span> Priority platform relationship access</li>
+              <li><span class="check">✓</span> Annual business strategy review</li>
+            </ul>
+          </div>
+          <div class="course-footer">
+            <a href="https://academy.cloudkitchennetwork.com/web/checkout/691d9bb8470a25ffa22857f7" target="_blank" class="btn-primary" style="width:100%;text-align:center;display:block;">Apply for Platinum →</a>
+            <p style="font-size:0.75rem;color:var(--gray-400);text-align:center;margin-top:8px;">Limited to 20 members per cohort</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FAQ MINI -->
+      <div style="margin-top:64px;">
+        <h2 style="text-align:center;margin-bottom:40px;">Common Questions</h2>
+        <div style="max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:0;">
+          <div style="padding:24px 0;border-bottom:1px solid var(--gray-200);">
+            <h4 style="font-family:var(--font-body);font-size:1rem;margin-bottom:8px;">I have no experience. Can I still join?</h4>
+            <p style="font-size:0.875rem;">Yes. Our most successful students had zero prior experience. The system is designed specifically for beginners.</p>
+          </div>
+          <div style="padding:24px 0;border-bottom:1px solid var(--gray-200);">
+            <h4 style="font-family:var(--font-body);font-size:1rem;margin-bottom:8px;">How long until I see results?</h4>
+            <p style="font-size:0.875rem;">Most students have their kitchen set up within 45 days and their first orders within 60 days of joining. Revenue depends on your city, concept, and execution speed.</p>
+          </div>
+          <div style="padding:24px 0;border-bottom:1px solid var(--gray-200);">
+            <h4 style="font-family:var(--font-body);font-size:1rem;margin-bottom:8px;">What if I'm not sure which program to choose?</h4>
+            <p style="font-size:0.875rem;">Join the free masterclass first. We'll help you figure out exactly which program fits your budget and goals — with no pressure.</p>
+          </div>
+          <div style="padding:24px 0;">
+            <h4 style="font-family:var(--font-body);font-size:1rem;margin-bottom:8px;">Is there a refund policy?</h4>
+            <p style="font-size:0.875rem;">We offer a 7-day money-back guarantee if you've completed less than 20% of the course and feel it's not a fit. Our 94% retention rate speaks for itself.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:48px;background:var(--black);padding:48px;border-radius:8px;">
+        <h3 style="color:white;font-family:var(--font-body);font-size:1.3rem;margin-bottom:8px;">Not ready to invest yet?</h3>
+        <p style="color:rgba(255,255,255,0.5);margin-bottom:24px;">Start with the 100% free masterclass. No credit card. No obligation.</p>
+        <a href="https://abhi.coach/live" target="_blank" class="btn-primary">Join the Free Masterclass First →</a>
+      </div>
+    </div>
+  </section>
+</div><!-- end courses -->
+
+
+<!-- ════════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="container">
+    <div class="about-hero">
+      <div class="about-img-placeholder">
+        <div class="about-img-text">
+          <span class="big-name">Abhi</span>
+          <span class="big-title">Founder, Cloud Kitchen Network</span>
+          <div style="margin-top:20px;width:60px;height:2px;background:var(--red);margin-left:auto;margin-right:auto;"></div>
+        </div>
+      </div>
+      <div>
+        <span class="section-tag">Our Story</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);">Built by Someone Who's Been in the Kitchen</h1>
+        <p style="margin-top:20px;">Cloud Kitchen Network was built out of frustration — with the lack of honest, practical, execution-focused guidance for aspiring food entrepreneurs in India.</p>
+        <p style="margin-top:12px;">We're not a content company. We're a business-building company. Our success isn't measured in views — it's measured in kitchens launched and businesses built.</p>
+        <div class="about-credentials">
+          <div class="credential"><div class="dot"></div><p>Started and scaled multiple food brands before building CKN</p></div>
+          <div class="credential"><div class="dot"></div><p>Trained 2,400+ students across India — from Tier 1 cities to small towns</p></div>
+          <div class="credential"><div class="dot"></div><p>₹50 Crore+ in verified student revenue generated through the CKN system</p></div>
+          <div class="credential"><div class="dot"></div><p>Trusted by Swiggy, Zomato, and ONDC ecosystem partners</p></div>
+          <div class="credential"><div class="dot"></div><p>200+ active cloud kitchen businesses running the CKN framework today</p></div>
+        </div>
+        <a href="https://abhi.coach/live" target="_blank" class="btn-primary" style="margin-top:32px;display:inline-block;">Learn Directly from Abhi — Free →</a>
+      </div>
+    </div>
+
+    <div class="mission-block">
+      <h3>Our Mission: Make Food Entrepreneurship Accessible</h3>
+      <p style="margin-top:12px;">We believe that anyone — regardless of background, age, city, or experience — should be able to build a profitable food business if they have the right system and support. That's the only reason Cloud Kitchen Network exists.</p>
+      <p style="margin-top:12px;">We don't sell dreams. We sell execution. And our Hall of Fame is the proof.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:80px;">
+      <div style="text-align:center;padding:32px 24px;border:1px solid var(--gray-200);border-radius:6px;">
+        <div style="font-family:var(--font-display);font-size:3rem;font-weight:900;color:var(--black);">2,400+</div>
+        <div style="font-size:0.85rem;color:var(--gray-400);margin-top:4px;">Students Trained</div>
+      </div>
+      <div style="text-align:center;padding:32px 24px;background:var(--black);border-radius:6px;">
+        <div style="font-family:var(--font-display);font-size:3rem;font-weight:900;color:var(--white);">₹50Cr+</div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.4);margin-top:4px;">Student Revenue Generated</div>
+      </div>
+      <div style="text-align:center;padding:32px 24px;border:1px solid var(--gray-200);border-radius:6px;">
+        <div style="font-family:var(--font-display);font-size:3rem;font-weight:900;color:var(--red);">94%</div>
+        <div style="font-size:0.85rem;color:var(--gray-400);margin-top:4px;">Program Completion Rate</div>
+      </div>
+    </div>
+  </div>
+</div><!-- end about -->
+
+
+<!-- ════════════════════════════════════════
+     THANK YOU PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-thankyou">
+  <section class="ty-hero">
+    <div class="container">
+      <div class="ty-check">✓</div>
+      <span class="section-tag" style="display:block;">You're Registered</span>
+      <h1 style="max-width:560px;margin:0 auto 16px;">You're In. See You at the Masterclass.</h1>
+      <p style="max-width:460px;margin:0 auto;color:var(--gray-600);">Your seat is confirmed. Here's exactly what to do next to make sure you show up prepared and get the most out of the 90 minutes.</p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="ty-steps">
+        <div class="ty-step">
+          <div class="ty-step-num">1</div>
+          <h4>Save the Date & Time</h4>
+          <p style="font-size:0.875rem;">Add to your calendar right now. Treat this like a paid appointment — because missing it means missing your roadmap.</p>
+          <a href="#" style="display:inline-block;margin-top:12px;font-size:0.82rem;font-weight:600;color:var(--red);">Add to Google Calendar →</a>
+        </div>
+        <div class="ty-step" style="border:2px solid var(--black);">
+          <div class="ty-step-num" style="background:var(--red);">2</div>
+          <h4>Join Our WhatsApp Group</h4>
+          <p style="font-size:0.875rem;">Get the masterclass link, reminders, and pre-session resources. This is where we connect with all registered students.</p>
+          <a href="https://wa.me/91XXXXXXXXXX" target="_blank" style="display:inline-block;margin-top:12px;font-size:0.82rem;font-weight:700;color:white;background:var(--black);padding:8px 16px;border-radius:4px;">Join WhatsApp Group →</a>
+        </div>
+        <div class="ty-step">
+          <div class="ty-step-num">3</div>
+          <h4>Watch This Prep Video</h4>
+          <p style="font-size:0.875rem;">A 10-minute video that will help you come prepared with the right questions and get 3x more value from the session.</p>
+          <a href="https://www.youtube.com/@CloudKitchenNetwork" target="_blank" style="display:inline-block;margin-top:12px;font-size:0.82rem;font-weight:600;color:var(--red);">Watch Prep Video →</a>
+        </div>
+      </div>
+
+      <div class="wa-box">
+        <h3>📱 Don't Miss The Masterclass Link</h3>
+        <p>Join our WhatsApp community to get the live session link, reminders 1 hour before, and study material — all in one place.</p>
+        <a href="https://wa.me/91XXXXXXXXXX" class="wa-btn" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Join WhatsApp Community
+        </a>
+      </div>
+
+      <div style="margin-top:48px;text-align:center;padding:48px;background:var(--gray-100);border-radius:8px;">
+        <h3 style="margin-bottom:12px;">While You Wait — Watch These</h3>
+        <p style="max-width:440px;margin:0 auto 24px;">These 3 videos will give you the foundational knowledge to make your masterclass session 10x more valuable.</p>
+        <a href="https://www.youtube.com/@CloudKitchenNetwork" target="_blank" class="btn-primary">Watch Free Videos →</a>
+      </div>
+
+      <div style="margin-top:48px;text-align:center;">
+        <p style="color:var(--gray-400);font-size:0.85rem;">Ready to go deeper before the masterclass?</p>
+        <button onclick="showPage('courses')" style="background:none;border:none;cursor:pointer;color:var(--black);font-weight:700;font-size:0.9rem;text-decoration:underline;margin-top:8px;">View Our Paid Programs →</button>
+      </div>
+    </div>
+  </section>
+</div><!-- end thankyou -->
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo"><span>CKN</span> Cloud Kitchen Network</div>
+      <div class="footer-links">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('masterclass')">Masterclass</a>
+        <a onclick="showPage('hof')">Hall of Fame</a>
+        <a onclick="showPage('courses')">Courses</a>
+        <a onclick="showPage('about')">About</a>
+      </div>
+      <div>© 2024 Cloud Kitchen Network. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY BOTTOM CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <p>🔴 Free Masterclass — Limited Seats Available</p>
+  <a href="https://abhi.coach/live" target="_blank" class="btn-primary">Reserve Free Seat →</a>
+</div>
+
+
+<script>
+  // PAGE ROUTING
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const target = document.getElementById('page-' + page);
+    if (target) { target.classList.add('active'); }
+    const navLink = document.getElementById('nav-' + page);
+    if (navLink) { navLink.classList.add('active'); }
+    window.scrollTo(0, 0);
+  }
+
+  // STICKY CTA
+  const stickyCta = document.getElementById('stickyCta');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      stickyCta.classList.add('visible');
+    } else {
+      stickyCta.classList.remove('visible');
+    }
+  });
+
+  // COUNTDOWN TIMER
+  function updateCountdown() {
+    let hours = 2, mins = 47, secs = 33;
+    const el = document.getElementById('countdownTimer');
+    if (!el) return;
+    const totalSecs = hours * 3600 + mins * 60 + secs;
+    const start = Date.now();
+    setInterval(() => {
+      const elapsed = Math.floor((Date.now() - start) / 1000);
+      const remaining = Math.max(0, totalSecs - elapsed);
+      const h = Math.floor(remaining / 3600);
+      const m = Math.floor((remaining % 3600) / 60);
+      const s = remaining % 60;
+      el.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }, 1000);
+  }
+  updateCountdown();
+
+  // SEAT COUNT
+  let seats = 47;
+  setInterval(() => {
+    if (Math.random() < 0.3 && seats > 12) {
+      seats--;
+      const el = document.getElementById('seatCount');
+      if (el) el.textContent = seats + ' seats';
+    }
+  }, 8000);
+
+  // MOBILE MENU
+  function toggleMobileMenu() {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = '';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--white);padding:24px;gap:16px;border-bottom:1px solid var(--gray-200);z-index:999;';
+    }
+  }
+
+  // Remove urgency bar after scroll
+  window.addEventListener('scroll', () => {
+    const bar = document.getElementById('urgencyBar');
+    if (bar) {
+      if (window.scrollY > 200) {
+        bar.style.transform = 'translateY(-100%)';
+        bar.style.transition = 'transform 0.3s';
+      } else {
+        bar.style.transform = '';
+      }
+    }
+  });
+</script>
+</body>
+</html>
